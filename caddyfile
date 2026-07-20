@@ -6,60 +6,60 @@ sayit.wcodes.local {
 
 axiom.local {
     tls internal
-    reverse_proxy http://local.axiom.app:3091
+    reverse_proxy [::1]:3091
 }
 
 console.axiom.local {
     tls internal
-    reverse_proxy http://local.axiom.app:3092
+    reverse_proxy [::1]:3092
 }
 
 avyaan.local {
     tls internal
-    reverse_proxy http://local.avyaan.tech:82
+    reverse_proxy [::1]:82
 }
 
 brandstudio.local {
     tls internal
-    reverse_proxy http://local.brandstudio.local:5500
+    reverse_proxy [::1]:5500
 }
 
 cm.local {
     tls internal
-    reverse_proxy http://local.cm.hotel:3000
+    reverse_proxy [::1]:3000
 }
 
 cutie.local {
     tls internal
-    reverse_proxy http://local.cutie.com:81
+    reverse_proxy [::1]:81
 }
 
 partner.total-ingredients.local {
     tls internal
-    reverse_proxy http://local.partner.total-ingredients.com:5173
+    reverse_proxy [::1]:5173
 }
 
 partner-api.total-ingredients.local {
     tls internal
-    reverse_proxy http://local.partner.total-ingredients.com:8080
+    reverse_proxy [::1]:8080
 }
 
 pms.local {
     tls internal
-    reverse_proxy http://local.pms.hotel:4001
+    reverse_proxy [::1]:4001
 }
 
 ujnotes.local {
     tls internal
-    reverse_proxy http://local.ujnotes.com:83
+    reverse_proxy [::1]:83
 }
 
 wcodes.local {
     tls internal
-    reverse_proxy http://local.wcodes.org:84
+    reverse_proxy [::1]:84
 }
 
 wolo.local {
     tls internal
-    reverse_proxy http://local.wolo.codes:85
+    reverse_proxy [::1]:85
 }
