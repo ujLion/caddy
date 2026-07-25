@@ -24,11 +24,6 @@ brandstudio.local {
     reverse_proxy [::1]:5500
 }
 
-cm.local {
-    tls internal
-    reverse_proxy [::1]:3000
-}
-
 cutie.local {
     tls internal
     reverse_proxy [::1]:81
@@ -47,6 +42,26 @@ partner-api.total-ingredients.local {
 pms.local {
     tls internal
     reverse_proxy [::1]:4001
+}
+
+cm.local {
+    tls internal
+    reverse_proxy [::1]:3000
+}
+
+api.cm.local {
+    tls internal
+    reverse_proxy [::1]:8080
+}
+
+stayaspire.local {
+    tls internal
+    reverse_proxy [::1]:3029
+}
+
+api.stayaspire.local {
+    tls internal
+    reverse_proxy [::1]:5001
 }
 
 ujnotes.local {
