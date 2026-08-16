@@ -71,10 +71,28 @@ ujnotes.local {
 
 wcodes.local {
     tls internal
-    reverse_proxy [::1]:84
+    reverse_proxy [::1]:8084
+}
+interim.wcodes.local {
+    tls internal
+    reverse_proxy [::1]:8084
+}
+
+public.wcodes.local {
+    tls internal
+    reverse_proxy [::1]:8084
 }
 
 wolo.local {
     tls internal
-    reverse_proxy [::1]:85
+    reverse_proxy [::1]:8084
+}
+interim.wolo.local {
+    tls internal
+    reverse_proxy [::1]:8084
+}
+
+public.wolo.local {
+    tls internal
+    reverse_proxy [::1]:8084
 }
