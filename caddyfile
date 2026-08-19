@@ -16,7 +16,7 @@ console.axiom.local {
 
 avyaan.local {
     tls internal
-    reverse_proxy [::1]:82
+    reverse_proxy [::1]:8084
 }
 
 brandstudio.local {
@@ -26,7 +26,7 @@ brandstudio.local {
 
 cutie.local {
     tls internal
-    reverse_proxy [::1]:81
+    reverse_proxy [::1]:8084
 }
 
 partner.total-ingredients.local {
@@ -66,7 +66,7 @@ api.stayaspire.local {
 
 ujnotes.local {
     tls internal
-    reverse_proxy [::1]:83
+    reverse_proxy [::1]:8084
 }
 
 wcodes.local {
@@ -85,14 +85,65 @@ public.wcodes.local {
 
 wolo.local {
     tls internal
-    reverse_proxy [::1]:8084
+
+    # Encoder app at / (E:/Web/app). Other paths try the PHP site first;
+    # 404/500 fall back to the app, matching project nginx.
+    @appRoot path_regexp ^/$
+    handle @appRoot {
+        reverse_proxy [::1]:8085
+    }
+
+    handle {
+        reverse_proxy [::1]:8084 {
+            @siteMiss status 404 500
+            handle_response @siteMiss {
+                reverse_proxy [::1]:8085
+            }
+        }
+    }
 }
 interim.wolo.local {
     tls internal
-    reverse_proxy [::1]:8084
+
+    # Encoder app at / (E:/Web/app). Other paths try the PHP site first;
+    # 404/500 fall back to the app, matching project nginx.
+    @appRoot path_regexp ^/$
+    handle @appRoot {
+        reverse_proxy [::1]:8085
+    }
+
+    handle {
+        reverse_proxy [::1]:8084 {
+            @siteMiss status 404 500
+            handle_response @siteMiss {
+                reverse_proxy [::1]:8085
+            }
+        }
+    }
 }
 
 public.wolo.local {
     tls internal
-    reverse_proxy [::1]:8084
+
+    # Encoder app at / (E:/Web/app). Other paths try the PHP site first;
+    # 404/500 fall back to the app, matching project nginx.
+    @appRoot path_regexp ^/$
+    handle @appRoot {
+        reverse_proxy [::1]:8085
+    }
+
+    handle {
+        reverse_proxy [::1]:8084 {
+            @siteMiss status 404 500
+            handle_response @siteMiss {
+                reverse_proxy [::1]:8085
+            }
+        }
+    }
+}
+
+resume-builder.local {
+    tls internal
+    root * D:/Projects/resume-builder
+    file_server
 }
