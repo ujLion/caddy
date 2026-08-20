@@ -1,3 +1,7 @@
+avyaan.local {
+    tls internal
+    reverse_proxy [::1]:8084
+}
 
 sayit.wcodes.local {
     tls internal
@@ -14,14 +18,11 @@ console.axiom.local {
     reverse_proxy [::1]:3092
 }
 
-avyaan.local {
+supabase.axiom.local {
     tls internal
-    reverse_proxy [::1]:8084
-}
-
-brandstudio.local {
-    tls internal
-    reverse_proxy [::1]:5500
+    reverse_proxy https://deiilqoggqultmrjfqdk.supabase.co {
+        header_up Host deiilqoggqultmrjfqdk.supabase.co
+    }
 }
 
 cutie.local {
@@ -145,5 +146,16 @@ public.wolo.local {
 resume-builder.local {
     tls internal
     root * D:/Projects/resume-builder
+    file_server
+}
+
+brandstudio.local {
+    tls internal
+    reverse_proxy [::1]:5500
+}
+
+brand-studio.local {
+    tls internal
+    root * D:/Projects/BrandStudio/project
     file_server
 }
