@@ -80,6 +80,11 @@ public.ujnotes.local {
     reverse_proxy [::1]:8084
 }
 
+console.ujnotes.local {
+    tls internal
+    reverse_proxy 127.0.0.1:47821
+}
+
 wcodes.local {
     tls internal
     reverse_proxy [::1]:8084
