@@ -174,3 +174,8 @@ brand-studio.local {
     root * D:/Projects/BrandStudio/project
     file_server
 }
+
+gotime.local {
+    tls internal
+    reverse_proxy [::1]:5173
+}
