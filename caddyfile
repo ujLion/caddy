@@ -32,7 +32,7 @@ cutie.local {
 
 partner.total-ingredients.local {
     tls internal
-    reverse_proxy [::1]:5173
+    reverse_proxy [::1]:5174
 }
 
 partner-api.total-ingredients.local {
@@ -118,6 +118,7 @@ wolo.local {
         }
     }
 }
+
 interim.wolo.local {
     tls internal
 
@@ -178,4 +179,10 @@ brand-studio.local {
 gotime.local {
     tls internal
     reverse_proxy [::1]:5173
+}
+
+insideouttech.local {
+    tls internal
+    root * "D:/Work/Inside Out Tech/Website/project"
+    file_server
 }
